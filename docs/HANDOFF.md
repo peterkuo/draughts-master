@@ -1,0 +1,7 @@
+# International Draughts Grandmaster (`draughts-master`) — Handoff
+
+- **目前版本**：`v001`（GPL-3.0，Scan 3.1 WASM + 8.55 MB 權重與 2/3 子殘局庫）
+- **狀態**：**已完成本機建置、全套硬防線驗收與獨立評審團 2.1（95/100 PASS，0 P0 / 0 P1），待 GH 發布員單線建倉與發布**
+- **實測引擎驗證**：Chrome 實機跑通真 Scan 3.1 WASM（`Scan d19`，~450ms），Lv.1–5 由校準純 JS `DraughtsLiteAI` 零冷啟動負責，Lv.6 與 `◎ 評估` 由 Scan 3.1 WASM 負責（`file://` 自動降級 `DraughtsLiteAI`）
+- **硬防線**：`offline.mjs` PASS、`verify.mjs`（19/19）+ `tests/draughts-master.test.mjs` PASS、`test-profile` PASS、`stability-lint --strict` 0 error / 0 warn、`stability-smoke` 8/8 PASS
+- **本機預覽指令**：`node C:\projects\webApp\draughts-master\tools\preview.mjs`

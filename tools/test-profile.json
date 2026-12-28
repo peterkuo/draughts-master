@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "status": "confirmed",
+  "device": "general",
+  "checkedVersion": "v001",
+  "sources": [
+    {
+      "id": "user-spec",
+      "kind": "approved",
+      "source": "docs/KNOWLEDGE.md",
+      "section": "Vision & User Quote",
+      "scope": "Desktop and mobile 10x10 International Draughts Grandmaster (FMJD, GPL-3.0) full-bleed board play, Flying Kings, Majority Capture, Scan 3.1 WASM engine for Lv.6 & Evaluate, calibrated L1-L5 pure-JS AI, PDN/FEN import-export, Study Mode, Endgame Setup, and P2P online rooms",
+      "reason": "User requested 3-edition International Draughts 10x10 lineup (draughts MIT lightweight, draughts-master GPLv3 Scan WASM, draughts-brilliant GPLv3) with full-bleed board and calibrated AI",
+      "version": "v001"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "play-and-eval",
+      "name": "Play 10x10 International Draughts vs calibrated AI and evaluate positions",
+      "sources": ["user-spec"],
+      "environments": [
+        {
+          "id": "desktop",
+          "level": "primary",
+          "mobile": false,
+          "inputs": ["mouse", "keyboard"],
+          "hardware": [],
+          "orientation": "landscape",
+          "css": { "min": [1024, 700], "sample": [1280, 800], "max": [1920, 1200] },
+          "dpr": [1, 2],
+          "minimum": "Full-bleed 10x10 FMJD board on left (100% height), compact control rail on right with calibrated L1-L6 AI and eval bar",
+          "fallback": "Responsive single-column stack on narrower windows",
+          "reason": "Primary desktop study and play viewport"
+        },
+        {
+          "id": "mobile",
+          "level": "primary",
+          "mobile": true,
+          "inputs": ["touch"],
+          "hardware": [],
+          "orientation": "portrait",
+          "css": { "min": [360, 640], "sample": [390, 844], "max": [430, 932] },
+          "dpr": [2, 3],
+          "minimum": "Single-row topbar <= 52px, zero horizontal overflow, full-width 10x10 board, 44-58px bottom action dock",
+          "fallback": "Scrollable move log absorbs remaining height",
+          "reason": "Primary mobile portrait play viewport"
+        }
+      ]
+    }
+  ]
+}
