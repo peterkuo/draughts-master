@@ -54,14 +54,14 @@ function simulateReceiver() {
     if (msg.type === 'move') {
       if (msg.ply !== moves.length + 1) { rejected.push('bad_ply:' + msg.ply); return; }
       const cur = history[history.length - 1];
-      const m = E.parsePDNMove(cur, msg.pdn);
+      const m = E.parseMove(cur, msg.pdn);
       if (!m) { rejected.push('illegal:' + msg.pdn); return; }
       moves.push(m);
       history.push(E.applyMove(cur, m));
       accepted.push(msg.pdn);
     } else if (msg.type === 'resign') {
       const loser = msg.side === 'b' ? 'b' : 'w';
-      gameResult = { over: true, winner: E.opposite(loser), reason: 'resign' };
+      gameResult = { over: true, winner: loser === 'w' ? 'b' : 'w', reason: 'resign' };
     }
   }
   return { receive, getState: () => ({ history, moves, gameResult, accepted, rejected }) };
@@ -69,16 +69,16 @@ function simulateReceiver() {
 
 const rx = simulateReceiver();
 rx.receive(null);
-rx.receive({ type: 'move', ply: 1, pdn: '11-15' }); // valid
-rx.receive({ type: 'move', ply: 1, pdn: '11-15' }); // duplicate replay -> reject
-rx.receive({ type: 'move', ply: 3, pdn: '8-11' });  // out-of-order -> reject
-rx.receive({ type: 'move', ply: 2, pdn: '23-18' }); // valid
+rx.receive({ type: 'move', ply: 1, pdn: '32-28' }); // valid
+rx.receive({ type: 'move', ply: 1, pdn: '32-28' }); // duplicate replay -> reject
+rx.receive({ type: 'move', ply: 3, pdn: '37-32' });  // out-of-order -> reject
+rx.receive({ type: 'move', ply: 2, pdn: '18-23' }); // valid
 rx.receive({ type: 'move', ply: 3, pdn: '1-32' });  // illegal teleport -> reject
-rx.receive({ type: 'move', ply: 3, pdn: '8-11' });  // valid
+rx.receive({ type: 'move', ply: 3, pdn: '37-32' });  // valid
 rx.receive({ type: 'resign', side: 'w' });          // resign -> Black wins
 
 const out = rx.getState();
-assert.deepEqual(out.accepted, ['11-15', '23-18', '8-11']);
+assert.deepEqual(out.accepted, ['32-28', '18-23', '37-32']);
 assert.equal(out.rejected.length, 4);
 assert.equal(out.gameResult.winner, 'b');
 assert.equal(out.gameResult.reason, 'resign');
