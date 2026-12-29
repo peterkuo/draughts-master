@@ -5,3 +5,7 @@
 - **實測引擎驗證**：Chrome 實機跑通真 Scan 3.1 WASM（`Scan d19`，~450ms），Lv.1–5 由校準純 JS `DraughtsLiteAI` 零冷啟動負責，Lv.6 與 `◎ 評估` 由 Scan 3.1 WASM 負責（`file://` 自動降級 `DraughtsLiteAI`）
 - **硬防線**：`offline.mjs` PASS、`verify.mjs`（19/19）+ `tests/draughts-master.test.mjs` PASS、`test-profile` PASS、`stability-lint --strict` 0 error / 0 warn、`stability-smoke` 8/8 PASS
 - **本機預覽指令**：`node C:\projects\webApp\draughts-master\tools\preview.mjs`
+
+## 2026-12-29 多語增量（v002）
+
+修正網址語言優先和輪次、級別、評估選單用詞。依 R234 r2 核對 18 語入口、德語與阿語切換及已存偏好，已重建 offline.html。verify、嚴格 lint、smoke 通過。由 v001 升至 v002。僅複驗此變動及直接影響，未重評整款。

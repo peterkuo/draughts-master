@@ -119,6 +119,7 @@
 
   // --- i18n ---
   let langPref = 'auto';
+  let entryLang = matchLanguage(new URLSearchParams(location.search).get('lang'));
   let currentLang = 'en';
 
   function resolveLang(pref) {
@@ -295,7 +296,7 @@
   function loadLocal() {
     try {
       const savedLang = localStorage.getItem(LANG_KEY);
-      if (savedLang) langPref = savedLang;
+      if (savedLang && Object.hasOwn(messages, savedLang)) langPref = savedLang;
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return;
       const d = JSON.parse(raw);
@@ -580,7 +581,10 @@
       const legal = E.generateMoves(b);
       const mustCap = legal.length > 0 && legal[0].isCapture;
       const sideLbl = b.turn === E.WHITE ? t('sideWhite') : t('sideBlack');
-      stText.textContent = mustCap ? `${sideLbl} · ${t('mustCapture')}` : `${sideLbl} ${t('toMove')}`;
+      const turnLabel = ['en', 'zh-TW', 'zh-CN'].includes(currentLang)
+        ? `${sideLbl} ${t('toMove')}`
+        : t(b.turn === E.WHITE ? 'turnWhite' : 'turnBlack');
+      stText.textContent = mustCap ? `${sideLbl} · ${t('mustCapture')}` : turnLabel;
       if (mustCap) stText.classList.add('is-capture');
     }
 
@@ -1149,7 +1153,7 @@
 
   // --- Translations & Init ---
   function applyTranslations() {
-    currentLang = resolveLang(langPref);
+    currentLang = entryLang || resolveLang(langPref);
     document.documentElement.lang = currentLang;
     document.documentElement.dir = currentLang === 'ar' ? 'rtl' : 'ltr';
     document.title = t('appTitle');
@@ -1195,9 +1199,12 @@
       opt.textContent = pack.name;
       sel.appendChild(opt);
     }
-    sel.value = langPref;
+    sel.value = entryLang || langPref;
+    sel.options[0].textContent = messages[resolveLang(sel.value)].auto;
     sel.addEventListener('change', () => {
+      entryLang = null;
       langPref = sel.value;
+      sel.options[0].textContent = messages[resolveLang(langPref)].auto;
       try { localStorage.setItem(LANG_KEY, langPref); } catch {}
       applyTranslations();
     });
